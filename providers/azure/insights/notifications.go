@@ -124,3 +124,40 @@ func (m *Mock) GetTestNotification(_ context.Context, actionGroup driver.Resourc
 
 	return &out, nil
 }
+
+// EnableReceiver enables a disabled receiver of an action group. A receiver
+// that is already enabled is a conflict.
+func (m *Mock) EnableReceiver(_ context.Context, actionGroup driver.ResourceRef, receiverName string) error {
+	res, ok := m.resources.Get(refKey(actionGroup))
+	if !ok {
+		return notFound(actionGroup)
+	}
+
+	for _, field := range receiverFields {
+		list, _ := res.Properties[field].([]any)
+		for _, item := range list {
+			recv, _ := item.(map[string]any)
+			if recv["name"] != receiverName {
+				continue
+			}
+
+			if recv["status"] == "Enabled" {
+				return cerrors.Newf(cerrors.FailedPrecondition, "receiver %q is already enabled", receiverName)
+			}
+
+			recv["status"] = "Enabled"
+			stored := res.Clone()
+			m.resources.Set(refKey(actionGroup), stored)
+
+			return nil
+		}
+	}
+
+	return cerrors.Newf(cerrors.NotFound, "receiver %q not found", receiverName)
+}
+
+var receiverFields = []string{
+	"emailReceivers", "smsReceivers", "webhookReceivers", "itsmReceivers",
+	"azureAppPushReceivers", "automationRunbookReceivers", "voiceReceivers",
+	"logicAppReceivers", "azureFunctionReceivers", "armRoleReceivers", "eventHubReceivers",
+}

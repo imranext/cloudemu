@@ -23,6 +23,7 @@ const (
 	typeActionGroup = insightsdriver.TypeActionGroups
 
 	subCreateNotifications = "createNotifications"
+	subSubscribe           = "subscribe"
 	subNotificationStatus  = "notificationStatus"
 )
 

@@ -3,13 +3,14 @@
 
 This page lists what CloudEmu can do for Insights on Azure. In Go, it is the interface `driver.Insights` of the `insights` service. See also [all Azure services](./README.md).
 
-## Operations (13)
+## Operations (14)
 
 - `CreateOrUpdateDiagnosticSetting`: CreateOrUpdateDiagnosticSetting reports whether the setting is new.
 - `CreateOrUpdateResource`: CreateOrUpdateResource validates res, fills in the fields Azure computes
 - `CreateTestNotification`: CreateTestNotification runs a test notification for an action group.
 - `DeleteDiagnosticSetting`: DeleteDiagnosticSetting reports whether the setting existed.
 - `DeleteResource`: DeleteResource reports whether the resource existed. An action group that
+- `EnableReceiver`: EnableReceiver enables a disabled receiver of an action group.
 - `GetDiagnosticSetting`
 - `GetDiagnosticSettingsCategory`: GetDiagnosticSettingsCategory returns the named one of those categories,
 - `GetResource`
@@ -49,6 +50,7 @@ Resources is the ARM resource surface.
 TestNotifications is the action group test-notification surface.
 
 - `CreateTestNotification`: CreateTestNotification runs a test notification for an action group.
+- `EnableReceiver`: EnableReceiver enables a disabled receiver of an action group.
 - `GetTestNotification`
 
 ## Not in scope

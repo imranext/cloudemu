@@ -155,6 +155,8 @@ type TestNotifications interface {
 	// request is the notification request body.
 	CreateTestNotification(ctx context.Context, actionGroup ResourceRef, request map[string]any) (*TestNotification, error)
 	GetTestNotification(ctx context.Context, actionGroup ResourceRef, id string) (*TestNotification, error)
+	// EnableReceiver enables a disabled receiver of an action group.
+	EnableReceiver(ctx context.Context, actionGroup ResourceRef, receiverName string) error
 }
 
 // Insights is the whole surface a provider implements.

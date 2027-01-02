@@ -97,6 +97,19 @@ func (a *API) DeleteResource(ctx context.Context, arg1 driver.ResourceRef) (bool
 		func(ctx context.Context) (bool, error) { return a.Mock.DeleteResource(ctx, arg1) })
 }
 
+func (a *API) EnableReceiver(ctx context.Context, actionGroup driver.ResourceRef, receiverName string) error {
+	ctx, done := lifecycle.Boundary(ctx)
+	defer done()
+
+	if a.chain == nil {
+		return a.Mock.EnableReceiver(ctx, actionGroup, receiverName)
+	}
+
+	return intercept.CallE(ctx, a.chain, config.Op{Service: "insights", Native: a.native, Operation: "EnableReceiver", CanFail: true},
+		func() map[string]any { return map[string]any{"actionGroup": actionGroup, "receiverName": receiverName} },
+		func(ctx context.Context) error { return a.Mock.EnableReceiver(ctx, actionGroup, receiverName) })
+}
+
 func (a *API) GetDiagnosticSetting(ctx context.Context, uri string, name string) (*driver.DiagnosticSetting, error) {
 	ctx, done := lifecycle.Boundary(ctx)
 	defer done()

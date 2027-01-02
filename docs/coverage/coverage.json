@@ -16901,6 +16901,10 @@
         "doc": "DeleteResource reports whether the resource existed. An action group that"
       },
       {
+        "name": "EnableReceiver",
+        "doc": "EnableReceiver enables a disabled receiver of an action group."
+      },
+      {
         "name": "GetDiagnosticSetting"
       },
       {
@@ -16990,6 +16994,10 @@
           {
             "name": "CreateTestNotification",
             "doc": "CreateTestNotification runs a test notification for an action group."
+          },
+          {
+            "name": "EnableReceiver",
+            "doc": "EnableReceiver enables a disabled receiver of an action group."
           },
           {
             "name": "GetTestNotification"

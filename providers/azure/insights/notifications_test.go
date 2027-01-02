@@ -8,6 +8,7 @@ import (
 	"github.com/stackshy/cloudemu/v2/config"
 	"github.com/stackshy/cloudemu/v2/internal/snapshot"
 	"github.com/stackshy/cloudemu/v2/internal/snapshot/snapshottest"
+	"github.com/stackshy/cloudemu/v2/services/insights/driver"
 )
 
 // TestNotificationIDNotReusedAfterRestore: a test notification sent after a
@@ -47,5 +48,31 @@ func TestNotificationIDNotReusedAfterRestore(t *testing.T) {
 	got, err := after.GetTestNotification(ctx, ag, first.ID)
 	if err != nil || got.ActionGroupID != actionGroupID(ag) {
 		t.Fatalf("notification %s after restore = %+v, %v; want the one sent before", first.ID, got, err)
+	}
+}
+
+// A disabled receiver is enabled; an enabled one conflicts.
+func TestEnableReceiver(t *testing.T) {
+	m := New(config.NewOptions())
+	ctx := context.Background()
+	ref := driver.ResourceRef{Subscription: "s", ResourceGroup: "rg", Type: driver.TypeActionGroups, Name: "ag1"}
+
+	res := &driver.Resource{
+		Subscription: "s", ResourceGroup: "rg", Type: driver.TypeActionGroups, Name: "ag1", Location: "Global",
+		Properties: map[string]any{
+			"groupShortName": "ops", "enabled": true,
+			"emailReceivers": []any{map[string]any{"name": "e", "emailAddress": "a@example.com", "status": "Disabled"}},
+		},
+	}
+	if _, _, err := m.CreateOrUpdateResource(ctx, res, "2023-01-01"); err != nil {
+		t.Fatal(err)
+	}
+
+	if err := m.EnableReceiver(ctx, ref, "e"); err != nil {
+		t.Fatal(err)
+	}
+
+	if err := m.EnableReceiver(ctx, ref, "e"); err == nil {
+		t.Error("second enable accepted")
 	}
 }

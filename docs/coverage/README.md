@@ -103,7 +103,7 @@ agents can read [`coverage.json`](./coverage.json).
 - `healthlake`: AWS [HealthLake](./aws/healthlake.md) (7 operations)
 - `iam`: AWS [IAM](./aws/iam.md), Azure [IAM](./azure/iam.md), GCP [IAM](./gcp/iam.md), OCI [Identity](./oci/identity.md) (40 operations)
 - `images`: Azure [Images](./azure/images.md) (5 operations)
-- `insights`: Azure [Insights](./azure/insights.md) (13 operations)
+- `insights`: Azure [Insights](./azure/insights.md) (14 operations)
 - `insightscomponents`: Azure [AppInsights](./azure/appinsights.md) (11 operations)
 - `iothub`: Azure [IoTHub](./azure/iothub.md) (12 operations)
 - `kafka`: AWS [Kafka](./aws/kafka.md) (59 operations)

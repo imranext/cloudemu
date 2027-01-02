@@ -41,7 +41,7 @@ These are the Azure services CloudEmu has. Follow a link to see the operations. 
 - [HealthcareApis](./healthcareapis.md): 13 operations
 - [IAM](./iam.md): 40 operations
 - [Images](./images.md): 5 operations
-- [Insights](./insights.md): 13 operations
+- [Insights](./insights.md): 14 operations
 - [IoTHub](./iothub.md): 12 operations
 - [KeyVault](./keyvault.md): 7 operations
 - [Kusto](./kusto.md): 17 operations

@@ -35,6 +35,13 @@ func (h *Handler) serveActionGroupChild(w http.ResponseWriter, r *http.Request, 
 		}
 
 		h.notificationStatus(w, r, rp)
+	case strings.EqualFold(rp.SubResource, subSubscribe) && rp.SubResourceName == "":
+		if r.Method != http.MethodPost {
+			azurearm.WriteCErr(w, cerrors.NewReason(cerrors.Unimplemented, azurearm.ReasonMethodNotAllowed, "method not allowed"))
+			return true
+		}
+
+		h.enableReceiver(w, r, rp)
 	default:
 		return false
 	}
@@ -99,4 +106,23 @@ func (h *Handler) notificationStatus(w http.ResponseWriter, r *http.Request, rp 
 		"completedTime": n.CompletedTime.Format(time.RFC3339),
 		"actionDetails": details,
 	})
+}
+
+// enableReceiver serves POST .../actionGroups/{ag}/subscribe.
+func (h *Handler) enableReceiver(w http.ResponseWriter, r *http.Request, rp *azurearm.ResourcePath) {
+	st, _ := lookupType(insightsdriver.ProviderInsights, typeActionGroup)
+
+	var body struct {
+		ReceiverName string `json:"receiverName"`
+	}
+	if !azurearm.DecodeJSONFor(w, r, &body, func() bool { return h.exists(w, r, rp, st) }) {
+		return
+	}
+
+	if err := h.tests.EnableReceiver(r.Context(), refOf(rp, st), body.ReceiverName); err != nil {
+		writeResourceErr(w, rp, st, err)
+		return
+	}
+
+	w.WriteHeader(http.StatusOK)
 }
